@@ -5,14 +5,16 @@ Sistema académico de gestión para la Clínica Sanpichito. Unidad Educativa Mon
 **Web:** https://orange-seal-508462.hostingersite.com/  
 **Repositorio:** https://github.com/chitoadrian/CLINOVA
 
+**Estado del despliegue (02/12/2026):** el hosting aún servía una compilación anterior. Para revisar estas mejoras, usa el código del repositorio o el ZIP Web actualizado; comprueba el hash de los recursos publicados antes de presentar el enlace como versión nueva.
+
 ## Equipo y perfiles del sistema
 
 | Integrante | Responsabilidad del proyecto | Vista y funciones en la aplicación |
 |---|---|---|
-| Jeshua Sánchez Alcívar | Coordinación, integración y DevOps | Administrador: panel de ambas áreas, estados, actividad reciente, directorio, cuentas, sincronización e informe de coordinación PDF. |
-| Wilson Pinela | Base de datos, migraciones y autenticación; ahora Contabilidad | Contable: consulta de pacientes de ambas áreas, cargos, cobros, pagos, saldos y movimientos. No ve fichas clínicas ni usuarios. |
-| Adrian Chito Vargas | Frontend de Enfermería | Enfermero: panel y resumen PDF del área, sus pacientes, signos, triage, Kardex, camas, hospitalización e informe PDF. |
-| Matias Muñiz | Frontend de Fisioterapia | Fisioterapeuta: panel y resumen PDF del área, sus pacientes, evaluación, goniometría, Daniels, planes, rutinas, evolución e informe/rutina PDF. |
+| Jeshua Sánchez Alcívar | Coordinación, integración y DevOps | Administrador: supervisión de equipo y estados, actividad filtrable por área, directorio, usuarios, sincronización, informe de coordinación y directorio PDF. |
+| Wilson Pinela | Base de datos, migraciones y autenticación; ahora Contabilidad | Contable: cargos, cobros, pagos, saldos, filtro de deudores, estado de cuenta por paciente y resumen PDF. No ve fichas clínicas ni usuarios. |
+| Adrian Chito Vargas | Frontend de Enfermería | Enfermero: triage prioritario, Kardex pendiente, ocupación e ingresos; accesos directos a cada proceso, resumen e informe PDF. |
+| Matias Muñiz | Frontend de Fisioterapia | Fisioterapeuta: evaluaciones, planes activos, sesiones de evolución; accesos directos, resumen, informe y rutina individual PDF. |
 
 Las contraseñas actuales se entregan por un canal privado. No están en texto plano en el repositorio. El login local usa PBKDF2 con sal individual, 600 000 iteraciones, bloqueo tras cinco intentos y sesión temporal. Las opciones visibles y las operaciones locales comprueban el rol.
 
@@ -34,10 +36,10 @@ El perfil cloud existente de Wilson se cambió de Administrador a Contable en el
 
 ## Funciones por área
 
-- **Enfermería:** panel de pacientes y atenciones locales, resumen PDF del área, alta y consulta de pacientes propios, signos vitales, triage manual, Kardex, estado de cama, ingreso y alta hospitalaria; edición, baja lógica e informe PDF de paciente.
-- **Fisioterapia:** panel de pacientes y atenciones locales, resumen PDF del área, pacientes propios, evaluación biomecánica, goniometría, escala Daniels, plan y rutina, evolución; edición, baja lógica, informe PDF del paciente y rutina PDF individual.
-- **Contabilidad:** cargos a pacientes de ambas áreas, cobros, pagos de la clínica, saldos, filtros, corrección y baja lógica. Es un registro interno académico; no emite facturas tributarias.
-- **Coordinación:** panel de pacientes por área y estado, actividad clínica reciente local, cuentas activas, directorio general, alta y mantenimiento de usuarios, estado de sincronización e informe PDF. La navegación clínica directa no se ofrece al coordinador.
+- **Enfermería:** panel de triage prioritario, medicamentos pendientes e ingresos; accesos directos a signos/triage, Kardex y hospitalización; pacientes propios, camas, ingreso y alta; edición, baja lógica, resumen e informe PDF.
+- **Fisioterapia:** panel de evaluaciones, planes activos y sesiones; accesos directos a evaluación, planes y evolución; goniometría, Daniels, dolor, rutinas y seguimiento; resumen, informe y rutina PDF.
+- **Contabilidad:** cargos, cobros, pagos de la clínica, saldos, filtro “Solo con saldo”, corrección, baja lógica, resumen PDF y estado de cuenta por paciente. Registro académico local, sin facturas tributarias.
+- **Coordinación:** estados por área, actividad filtrable, equipo y roles, directorio, alta y mantenimiento de usuarios, sincronización, informe PDF y directorio PDF. La navegación clínica directa no se ofrece al coordinador.
 
 ## Ejecutar
 

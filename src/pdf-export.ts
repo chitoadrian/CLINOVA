@@ -62,13 +62,17 @@ export function exportAdminReportPdf(patients:Patient[],records:RecordEntry[],us
  ];
  return exportLines('Informe de coordinación',lines,'CLINOVA_Informe_Coordinacion.pdf');
 }
-export function exportAreaSummaryPdf(area:Area,patients:Patient[],records:RecordEntry[]){
+export function exportAreaSummaryPdf(area:Area,patients:Patient[],records:RecordEntry[],items:ClinicalItem[]=[]){
  const relevant=patients.filter(p=>p.area===area);
  const names=new Map(relevant.map(p=>[p.id,p.name]));
  const entries=records.filter(r=>r.kind===area&&names.has(r.patientId));
  const lines=[
   `Pacientes del área: ${relevant.length} | En espera: ${relevant.filter(p=>p.status==='En espera').length} | En atención: ${relevant.filter(p=>p.status==='En atención').length} | Alta: ${relevant.filter(p=>p.status==='Alta').length}`,
   `Atenciones locales guardadas: ${entries.length}`,
+  ...(area==='Enfermería'?[
+   `Triage rojo/naranja: ${entries.filter(r=>['Rojo','Naranja'].includes(r.values.triage)).length} | Medicaciones pendientes: ${items.filter(i=>i.kind==='kardex'&&i.values.state==='Pendiente').length}`,
+   `Ingresos activos: ${items.filter(i=>i.kind==='admission'&&!i.values.discharged_at).length} | Camas registradas: ${items.filter(i=>i.kind==='bed').length}`
+  ]:[`Planes activos: ${items.filter(i=>i.kind==='routine'&&i.values.state==='Activo').length} | Sesiones de evolución: ${items.filter(i=>i.kind==='evolution').length}`]),
   ...relevant.map(p=>`${p.name} | ${p.age} años | ${p.status} | ${p.reason}`),
   ...entries.map(r=>`Atención: ${names.get(r.patientId)} | ${new Date(r.created_at??r.createdAt).toLocaleDateString('es-EC')} | ${r.author}`),
   'Resumen generado desde este dispositivo; no certifica sincronización cloud.'
@@ -84,4 +88,15 @@ export function exportFinancePdf(entries:FinanceEntry[],patients:Patient[]){
  const received=entries.filter(x=>x.kind==='cobro').reduce((n,x)=>n+x.amount_cents,0);
  lines.unshift(`Cargos: ${money(billed)} | Cobros: ${money(received)} | Saldo pendiente: ${money(billed-received)}`);
  return exportLines('Resumen de contabilidad',lines,'CLINOVA_Resumen_Contabilidad.pdf');
+}
+export function exportPatientStatementPdf(patient:Patient,entries:FinanceEntry[]){
+ const relevant=entries.filter(e=>e.patient_id===patient.id).sort((a,b)=>a.occurred_at.localeCompare(b.occurred_at));
+ const money=(n:number)=>new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD'}).format(n/100);
+ const charges=relevant.filter(e=>e.kind==='cargo').reduce((sum,e)=>sum+e.amount_cents,0);
+ const payments=relevant.filter(e=>e.kind==='cobro').reduce((sum,e)=>sum+e.amount_cents,0);
+ const lines=[`Paciente: ${patient.name} | Área: ${patient.area} | ID: ${patient.id}`,
+  `Cargos: ${money(charges)} | Cobros: ${money(payments)} | Saldo: ${money(charges-payments)}`,
+  ...relevant.map(e=>`${e.occurred_at} | ${e.kind==='cargo'?'Cargo':'Cobro'} | ${e.concept} | ${money(e.amount_cents)} | ${e.method}${e.reference?' | Ref.: '+e.reference:''}`),
+  'Estado de cuenta académico generado desde este dispositivo. No es factura ni comprobante tributario.'];
+ return exportLines('Estado de cuenta del paciente',lines,`CLINOVA_Cuenta_${file(patient.name)}.pdf`);
 }

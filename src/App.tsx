@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Activity,ArrowRight,CalendarDays,ClipboardList,Database,FileDown,HeartPulse,LayoutDashboard,LogOut,Search,ShieldCheck,Stethoscope,Users,Wallet,Wifi,WifiOff} from 'lucide-react';
 import {getData,logout,me,touch,engine,importDesktopLegacy,type Patient,type RecordEntry,type User} from './db';
+import type {ItemKind} from './core/clinical';
 import ThemeToggle from './components/ThemeToggle';
 import AuthScreen from './components/AccessScreen';
 import Management from './components/Management';
@@ -31,6 +32,7 @@ export default function App(){
  const [patients,setPatients]=useState<Patient[]>([]);
  const [records,setRecords]=useState<RecordEntry[]>([]);
  const [selected,setSelected]=useState('');
+ const [clinicalTab,setClinicalTab]=useState<ItemKind|'encounter'>('encounter');
  const [query,setQuery]=useState('');
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');
@@ -53,10 +55,11 @@ export default function App(){
  useEffect(()=>{if(!user)return;setLoading(true);(async()=>{if(user.role==='Administrador')await importDesktopLegacy();await refresh();})().catch(e=>setError(e.message)).finally(()=>setLoading(false));},[user?.id]);
  useEffect(()=>{if(!user)return;const expire=()=>clearSession();window.addEventListener('clinova-session-expired',expire);const check=setInterval(()=>{void me().catch(clearSession);},30000);let last=0;const activity=()=>{if(Date.now()-last>60000){last=Date.now();void touch().catch(clearSession);}};window.addEventListener('pointerdown',activity);window.addEventListener('keydown',activity);return()=>{clearInterval(check);window.removeEventListener('clinova-session-expired',expire);window.removeEventListener('pointerdown',activity);window.removeEventListener('keydown',activity);};},[user?.id]);
  useEffect(()=>{if(!user)return;const stop=accountant?()=>{}:startSync(user,loginPassword.current);loginPassword.current='';const update=()=>void refresh().catch(e=>setError(e.message));window.addEventListener('clinova-data-changed',update);return()=>{stop();window.removeEventListener('clinova-data-changed',update);};},[user?.id]);
- function go(next:View){
+ function go(next:View,tab:ItemKind|'encounter'='encounter',patientId?:string){
   if(next==='nursing'&&!nursing||next==='physio'&&!physio||next==='users'&&!admin||next==='patients'&&!admin&&!accountant||next==='sync'&&accountant)return;
   setView(next);setQuery('');
-  if(next==='nursing'||next==='physio')setSelected(patients.find(p=>p.area===(next==='nursing'?'Enfermería':'Fisioterapia'))?.id??'');
+  if(next==='nursing'||next==='physio')setClinicalTab(tab);
+  if(next==='nursing'||next==='physio')setSelected(patientId??patients.find(p=>p.area===(next==='nursing'?'Enfermería':'Fisioterapia'))?.id??'');
  }
  if(!user)return <AuthScreen onLogin={(u,password)=>{loginPassword.current=password;setUser(u);setView('dashboard');}}/>;
  const nav=(target:View,label:string,icon:ReactNode)=><button className={view===target?'nav-item active':'nav-item'} onClick={()=>go(target)}>{icon}{label}</button>;
@@ -81,7 +84,7 @@ export default function App(){
      accountant&&view==='dashboard'?<FinanceModule patients={accessible} mode="ledger"/>:
      accountant&&view==='patients'?<FinanceModule patients={accessible} mode="patients"/>:
      admin&&view==='dashboard'?<AdminOverview patients={accessible} records={visibleRecords} onOpen={go}/>:
-     (nursing||physio)&&view==='dashboard'?<AreaOverview area={nursing?'Enfermería':'Fisioterapia'} patients={accessible} records={visibleRecords} onOpen={()=>go(nursing?'nursing':'physio')}/>:
+     (nursing||physio)&&view==='dashboard'?<AreaOverview area={nursing?'Enfermería':'Fisioterapia'} patients={accessible} records={visibleRecords} onOpen={(tab,patientId)=>go(nursing?'nursing':'physio',tab,patientId)}/>:
      view==='dashboard'?<>
       <section className="stats"><Stat label="Pacientes registrados" value={accessible.length} detail={admin?'Ambas áreas':'Tu área'} icon={<Users/>}/><Stat label="En atención" value={accessible.filter(p=>p.status==='En atención').length} detail="Estado actual" icon={<Stethoscope/>}/><Stat label="Registros guardados" value={visibleRecords.length} detail="Almacenamiento local" icon={<ClipboardList/>}/><Stat label="Áreas disponibles" value={admin?2:1} detail="Según tu rol" icon={<Activity/>}/></section>
       <section className="module-grid">
@@ -94,7 +97,7 @@ export default function App(){
      </>:
      view==='sync'?<SyncPanel user={user}/>:
      view==='patients'||view==='users'?<Management key={view} mode={view} onChange={refresh} currentUser={user}/>:
-     <ClinicalModule key={view} area={view==='nursing'?'Enfermería':'Fisioterapia'} user={user} patients={patients} records={records} initialPatient={selected} onChange={refresh}/>}
+     <ClinicalModule key={`${view}-${clinicalTab}`} area={view==='nursing'?'Enfermería':'Fisioterapia'} user={user} patients={patients} records={records} initialPatient={selected} initialTab={clinicalTab} onChange={refresh}/>}
     <footer className="page-footer"><span>CLINOVA · Cuidar también es organizar.</span><span>Montepiedra / 3.º Bachillerato / Grupo 3</span></footer>
    </main></div>
  </div>;

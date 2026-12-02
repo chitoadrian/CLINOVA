@@ -1,4 +1,4 @@
-"""Diagramas vectoriales de CLINOVA, versión imprimible del 26/11/2026."""
+"""Diagramas vectoriales de CLINOVA, versión imprimible del 02/12/2026."""
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A3, landscape
@@ -50,7 +50,7 @@ def page(c, section, title, subtitle, number, total):
     txt(c, 47, 30, 'Unidad Educativa Montepiedra  ·  Clínica Sanpichito  ·  3.º Bachillerato, Grupo 3', 8, False, GRAY)
     c.setFont('Arial', 8)
     c.setFillColor(GRAY)
-    c.drawRightString(W - 47, 30, f'{number} / {total}  ·  26/11/2026')
+    c.drawRightString(W - 47, 30, f'{number} / {total}  ·  02/12/2026')
 
 
 def card(c, x, y, w, h, title, rows, tag=None):
@@ -99,9 +99,9 @@ def case_uses():
     page(c, 'SEMANA 1 · UML', 'Casos de uso y permisos por rol', 'Asociación actor → función. Las cuatro cuentas tienen menús y permisos propios.', 1, 1)
     roles = [
         ('Jeshua', 'Administrador', 615, [['Acceder al', 'sistema'], ['Gestionar usuarios', 'y roles'], ['Consultar pacientes', 'de ambas áreas'], ['Revisar estado', 'de sincronización']]),
-        ('Wilson', 'Contable', 465, [['Acceder al', 'sistema'], ['Consultar pacientes', 'de ambas áreas'], ['Registrar cargos,', 'cobros y gastos'], ['Exportar informe', 'contable PDF']]),
-        ('Adrian', 'Enfermero', 315, [['Acceder al', 'sistema'], ['Gestionar pacientes', 'de Enfermería'], ['Registrar signos,', 'triage, Kardex y camas'], ['Exportar informe', 'de Enfermería']]),
-        ('Matias', 'Fisioterapeuta', 165, [['Acceder al', 'sistema'], ['Gestionar pacientes', 'de Fisioterapia'], ['Evaluar, planificar', 'y registrar evolución'], ['Exportar informe', 'y rutina PDF']]),
+        ('Wilson', 'Contable', 465, [['Acceder al', 'sistema'], ['Consultar saldos', 'de ambas áreas'], ['Registrar cargos,', 'cobros y gastos'], ['Exportar estado', 'de cuenta PDF']]),
+        ('Adrian', 'Enfermero', 315, [['Acceder al', 'sistema'], ['Gestionar pacientes', 'de Enfermería'], ['Registrar triage,', 'Kardex e ingresos'], ['Controlar camas', 'e informe PDF']]),
+        ('Matias', 'Fisioterapeuta', 165, [['Acceder al', 'sistema'], ['Gestionar pacientes', 'de Fisioterapia'], ['Evaluar, planificar', 'y medir fuerza'], ['Registrar evolución', 'y rutina PDF']]),
     ]
     c.setStrokeColor(LINE)
     c.roundRect(224, 110, W-271, 587, 13, fill=0, stroke=1)
@@ -206,8 +206,8 @@ def dfd():
 
 
 def gantt():
-    c=canvas.Canvas(str(OUT/'GANTT_ACTUALIZADO_26_NOV.pdf'),pagesize=(W,H))
-    page(c,'SEMANAS 1–5','Cronograma y estado verificable','Plan: 12 de noviembre al 10 de diciembre de 2026 · Corte de seguimiento: 26 de noviembre de 2026.',1,1)
+    c=canvas.Canvas(str(OUT/'GANTT_ACTUALIZADO_02_DIC.pdf'),pagesize=(W,H))
+    page(c,'SEMANAS 1–5','Cronograma y estado verificable','Plan: 12 de noviembre al 10 de diciembre de 2026 · Corte de seguimiento: 2 de diciembre de 2026.',1,1)
     starts=[48,430,540,655,723,791,859,927,995]
     headers=['ACTIVIDAD / ENTREGABLE','FECHA','RESPONSABLE','S1','S2','S3','S4','S5','ESTADO AL CORTE']
     c.setFillColor(BLACK);c.roundRect(47,642,1095,36,7,fill=1,stroke=0)
@@ -217,17 +217,19 @@ def gantt():
       ('Base React, Tauri y repositorio','12-18 nov','Jeshua / equipo',0,'Hecho · código'),
       ('DER, migraciones y CRUD local','19-25 nov','Wilson',1,'Hecho · SQLite / IDB'),
       ('Autenticación y permisos','19-25 nov','Wilson / Jeshua',1,'Hecho · 4 roles'),
-      ('Enfermería y exportación PDF','26 nov-2 dic','Adrian',2,'Implementado antes del cierre'),
-      ('Fisioterapia y exportación PDF','26 nov-2 dic','Matias',2,'Implementado antes del cierre'),
-      ('Sync Engine y DFD','26 nov-2 dic','Wilson / Jeshua',2,'Código listo; demo pendiente'),
-      ('Prueba cruzada y correcciones','3-9 dic','Todo el equipo',3,'Pendiente · sin acta'),
-      ('Manuales e instaladores','3-9 dic','Jeshua / equipo',3,'Borradores / CI generados'),
+      ('Enfermería y exportación PDF','26 nov-2 dic','Adrian',2,'Implementado · local'),
+      ('Fisioterapia y exportación PDF','26 nov-2 dic','Matias',2,'Implementado · local'),
+      ('Sync Engine y DFD','26 nov-2 dic','Wilson / Jeshua',2,'Código listo; demo real pendiente'),
+      ('QA local: 500 fichas y fallos','3-9 dic','Jeshua / equipo',3,'Pruebas automatizadas hechas'),
+      ('Prueba cruzada entre grupos','3-9 dic','Todo el equipo',3,'Pendiente · sin acta'),
+      ('Manuales y secuencias','3-9 dic','Todo el equipo',3,'Documentos revisados'),
+      ('Instaladores y verificación','3-9 dic','Jeshua',3,'Binarios; instalación por probar'),
       ('Publicación final y defensa','10 dic','Todo el equipo',4,'Pendiente'),
     ]
     for i,(activity,date,owner,week,status) in enumerate(rows):
-        y=601-i*48
-        c.setFillColor(WHITE if i%2==0 else PALE);c.rect(47,y-14,1095,48,fill=1,stroke=0)
-        c.setStrokeColor(LINE);c.line(47,y-14,1142,y-14)
+        y=605-i*40
+        c.setFillColor(WHITE if i%2==0 else PALE);c.rect(47,y-12,1095,40,fill=1,stroke=0)
+        c.setStrokeColor(LINE);c.line(47,y-12,1142,y-12)
         txt(c,55,y+10,activity,9,True)
         txt(c,437,y+10,date,8.7)
         txt(c,547,y+10,owner,8.7)
@@ -237,8 +239,8 @@ def gantt():
         txt(c,1002,y+10,status,8.35)
     c.setFillColor(PALE);c.setStrokeColor(LINE);c.roundRect(47,72,1095,73,9,fill=1,stroke=1)
     txt(c,63,121,'Lectura del avance',10,True)
-    txt(c,63,102,'Cuadro negro = semana planificada. La columna derecha indica evidencia real al 26/11, aunque alguna función se implementó antes de su fecha.',8.7)
-    txt(c,63,83,'Contabilidad es una ampliación posterior; se guarda localmente. La demostración de sincronización entre equipos y la prueba cruzada siguen pendientes.',8.7)
+    txt(c,63,102,'Cuadro negro = semana planificada. La columna derecha indica evidencia real al 02/12, aunque alguna función se implementó antes de su fecha.',8.7)
+    txt(c,63,83,'Contabilidad es una ampliación posterior y local. La demo cloud entre equipos, la instalación nativa y la prueba cruzada requieren evidencia.',8.7)
     c.save()
 
 
@@ -277,5 +279,5 @@ def sequence():
 if __name__=='__main__':
     case_uses();der();dfd();gantt();sequence()
     for p in OUT.glob('*.pdf'):
-        if p.name in {'CASOS_DE_USO_ACTUALIZADOS.pdf','DER_ACTUALIZADO_LOCAL_Y_SUPABASE.pdf','DFD_MOTOR_SINCRONIZACION.pdf','GANTT_ACTUALIZADO_26_NOV.pdf','SECUENCIAS_CLINOVA.pdf'}:
+        if p.name in {'CASOS_DE_USO_ACTUALIZADOS.pdf','DER_ACTUALIZADO_LOCAL_Y_SUPABASE.pdf','DFD_MOTOR_SINCRONIZACION.pdf','GANTT_ACTUALIZADO_02_DIC.pdf','SECUENCIAS_CLINOVA.pdf'}:
             print(p)
