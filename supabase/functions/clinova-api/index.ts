@@ -34,6 +34,28 @@ Deno.serve(async(req)=>{
   const member=await rpc('clinova_profile',{p_user:auth.data.user.id});
   if(!member)return response({error:'Cuenta sin acceso a CLINOVA'},403);
   if(body.action==='profile')return response(member);
+  if(body.action==='appointments_list'){
+   if(!['Administrador','Enfermero','Fisioterapeuta'].includes(member.role))return response({error:'Agenda no autorizada'},403);
+   let query=admin.from('appointments').select('id,patient_user_id,area,starts_at,reason,status,created_at,updated_at').order('starts_at',{ascending:true});
+   if(member.role==='Enfermero')query=query.eq('area','Enfermería');
+   if(member.role==='Fisioterapeuta')query=query.eq('area','Fisioterapia');
+   const {data,error}=await query;if(error)throw error;
+   const ids=[...new Set((data??[]).map(a=>a.patient_user_id))];
+   const profiles=ids.length?await admin.from('patient_portal_profiles').select('user_id,full_name,phone').in('user_id',ids):{data:[],error:null};
+   if(profiles.error)throw profiles.error;
+   const lookup=new Map((profiles.data??[]).map(p=>[p.user_id,p]));
+   return response({appointments:(data??[]).map(a=>({...a,patient_name:lookup.get(a.patient_user_id)?.full_name??'Paciente',patient_phone:lookup.get(a.patient_user_id)?.phone??''}))});
+  }
+  if(body.action==='appointment_status'){
+   if(!uuid(body.id)||!['Confirmada','Atendida','Cancelada'].includes(body.status)||!['Administrador','Enfermero','Fisioterapeuta'].includes(member.role))return response({error:'Cambio no autorizado'},403);
+   const found=await admin.from('appointments').select('id,area,status').eq('id',body.id).maybeSingle();if(found.error)throw found.error;
+   const a=found.data;if(!a)return response({error:'Cita no encontrada'},404);
+   if(member.role==='Enfermero'&&a.area!=='Enfermería'||member.role==='Fisioterapeuta'&&a.area!=='Fisioterapia')return response({error:'Cita de otra área'},403);
+   if(a.status==='Cancelada'||a.status==='Atendida'||body.status==='Atendida'&&a.status!=='Confirmada'||body.status==='Confirmada'&&a.status!=='Solicitada')return response({error:'Transición de estado no permitida'},409);
+   const changed=await admin.from('appointments').update({status:body.status}).eq('id',body.id).eq('status',a.status).select('id').maybeSingle();if(changed.error)throw changed.error;
+   if(!changed.data)return response({error:'La cita cambió en otro equipo. Actualiza la agenda.'},409);
+   return response({ok:true});
+  }
   if(body.action==='invite'){
    if(member.role!=='Administrador'||!['Administrador','Enfermero','Fisioterapeuta'].includes(body.role)||!/^\S+@\S+\.\S+$/.test(body.email??'')||!uuid(body.local_user_id))return response({error:'Invitación no autorizada o incompleta'},403);
    const invitation=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(x=>x.toString(16).padStart(2,'0')).join('');

@@ -4,7 +4,7 @@ import {status,bootstrap,login,type User} from '../db';
 import './AccessScreen.css';
 import ThemeToggle from './ThemeToggle';
 
-export default function AccessScreen({onLogin}:{onLogin:(u:User,password:string)=>void}){
+export default function AccessScreen({onLogin,onPatient}:{onLogin:(u:User,password:string)=>void;onPatient:()=>void}){
  const [initialized,setInitialized]=useState<boolean|null>(null),[name,setName]=useState(''),[username,setUsername]=useState(''),[password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[visible,setVisible]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  useEffect(()=>{
   let active=true;
@@ -30,6 +30,7 @@ export default function AccessScreen({onLogin}:{onLogin:(u:User,password:string)
     <p>La información que tu equipo necesita, organizada en un solo espacio de trabajo.</p>
     <div className="auth-services"><div><HeartPulse size={22}/><span><strong>Enfermería</strong><small>Registro y seguimiento clínico</small></span></div><div><Activity size={22}/><span><strong>Fisioterapia</strong><small>Evaluación y rehabilitación</small></span></div><div><Wallet size={22}/><span><strong>Contabilidad</strong><small>Cargos, cobros y pagos internos</small></span></div></div>
     <div className="auth-connection"><Cloud size={18}/><span>Trabaja sin conexión. Los registros clínicos se sincronizan al volver.</span></div>
+    <button className="auth-patient-link" onClick={onPatient}>Soy paciente · Ver servicios y solicitar cita</button>
    </section>
    <section className="auth-card" aria-labelledby="access-title">
     <div className="auth-card-top"><span className="auth-lock"><LockKeyhole size={22}/></span><span>ACCESO DEL PERSONAL</span></div>

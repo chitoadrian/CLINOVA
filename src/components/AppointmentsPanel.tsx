@@ -1,0 +1,13 @@
+import {useEffect,useState} from 'react';
+import {CalendarDays,RefreshCw} from 'lucide-react';
+import {listStaffAppointments,setStaffAppointmentStatus,type Appointment,type AppointmentStatus} from '../appointments';
+import {useSyncState} from '../sync';
+import type {Role} from '../core/model';
+
+export default function AppointmentsPanel({role}:{role:Role}){
+ const sync=useSyncState(),[rows,setRows]=useState<Appointment[]>([]),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+ async function refresh(){if(!sync.connected)return;setBusy(true);setError('');try{setRows(await listStaffAppointments());}catch(e){setError(e instanceof Error?e.message:String(e));}finally{setBusy(false);}}
+ useEffect(()=>{void refresh();},[sync.connected,role]);
+ async function update(id:string,status:AppointmentStatus){setBusy(true);setError('');try{await setStaffAppointmentStatus(id,status);setRows(await listStaffAppointments());}catch(e){setError(e instanceof Error?e.message:String(e));}finally{setBusy(false);}}
+ return <div className="appointments-space"><section className="panel"><div className="panel-title"><div><h2><CalendarDays size={22}/> {role==='Administrador'?'Agenda general':'Citas de '+(role==='Enfermero'?'Enfermería':'Fisioterapia')}</h2><p>{role==='Administrador'?'Coordina las solicitudes de ambas áreas.':'Solo aparecen las solicitudes dirigidas a tu área.'} Las citas se consultan en Supabase, no en el almacenamiento local.</p></div><button className="secondary" disabled={busy||!sync.connected} onClick={()=>void refresh()}><RefreshCw size={16}/> Actualizar</button></div>{!sync.connected&&<p className="alert">Conecta tu cuenta cloud en Sincronización para recibir y gestionar las reservas de pacientes.</p>}{error&&<p role="alert" className="alert error">{error}</p>}{sync.connected&&<div className="appointment-list">{rows.length?rows.map(a=><article key={a.id} className="appointment-card"><div><span className="eyebrow">{a.area} · {a.status}</span><h3>{a.patient_name||'Paciente'}</h3><p><strong>{new Date(a.starts_at).toLocaleString('es-EC')}</strong> · {a.patient_phone||'Sin teléfono'}</p><p>{a.reason}</p></div><div className="appointment-actions">{a.status==='Solicitada'&&<button className="primary" disabled={busy} onClick={()=>void update(a.id,'Confirmada')}>Confirmar</button>}{a.status==='Confirmada'&&<button className="primary" disabled={busy} onClick={()=>void update(a.id,'Atendida')}>Marcar atendida</button>}{['Solicitada','Confirmada'].includes(a.status)&&<button className="secondary" disabled={busy} onClick={()=>void update(a.id,'Cancelada')}>Cancelar</button>}</div></article>):<p className="empty">No hay citas para este perfil.</p>}</div>}</section></div>;
+}

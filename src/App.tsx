@@ -10,11 +10,13 @@ import FinanceModule from './components/FinanceModule';
 import AdminOverview from './components/AdminOverview';
 import AreaOverview from './components/AreaOverview';
 import SyncPanel,{SyncBadge} from './components/SyncPanel';
+import PatientPortal from './components/PatientPortal';
+import AppointmentsPanel from './components/AppointmentsPanel';
 import {startSync} from './sync';
 import {useOfflineStatus} from './offline';
 import {exportDirectoryPdf} from './pdf-export';
 
-type View='dashboard'|'nursing'|'physio'|'patients'|'users'|'sync';
+type View='dashboard'|'nursing'|'physio'|'patients'|'users'|'sync'|'appointments';
 const Brand=()=> <div className="brand"><img src="./clinova-logo-transparent.png" alt="CLINOVA"/></div>;
 const descriptions:Record<View,string>={
  dashboard:'Tu trabajo y los datos que corresponden a tu perfil.',
@@ -22,7 +24,8 @@ const descriptions:Record<View,string>={
  physio:'Evaluaciones, goniometría, fuerza, planes y evolución.',
  patients:'Consulta y organización del directorio de pacientes.',
  users:'Cuentas, roles y permisos del equipo.',
- sync:'Estado de los cambios locales y del servidor.'
+ sync:'Estado de los cambios locales y del servidor.',
+ appointments:'Reservas enviadas por pacientes a cada área.'
 };
 
 export default function App(){
@@ -37,6 +40,7 @@ export default function App(){
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');
  const [online,setOnline]=useState(navigator.onLine);
+ const [publicPortal,setPublicPortal]=useState(false);
  const loginPassword=useRef('');
  const activeUser=useRef<string|null>(null);
  activeUser.current=user?.id??null;
@@ -46,7 +50,7 @@ export default function App(){
  const nursing=role==='Enfermero';
  const physio=role==='Fisioterapeuta';
  const dashboardTitle=accountant?'Contabilidad':admin?'Coordinación':'Mi área';
- const title=view==='dashboard'?dashboardTitle:view==='nursing'?'Enfermería':view==='physio'?'Fisioterapia':view==='patients'?'Pacientes':view==='users'?'Usuarios':'Sincronización';
+ const title=view==='dashboard'?dashboardTitle:view==='nursing'?'Enfermería':view==='physio'?'Fisioterapia':view==='patients'?'Pacientes':view==='users'?'Usuarios':view==='appointments'?'Citas':'Sincronización';
  const accessible=patients.filter(p=>admin||accountant||p.area===(role==='Enfermero'?'Enfermería':'Fisioterapia'));
  const visibleRecords=records.filter(r=>accessible.some(p=>p.id===r.patientId));
  useEffect(()=>{const update=()=>setOnline(navigator.onLine);window.addEventListener('online',update);window.addEventListener('offline',update);return()=>{window.removeEventListener('online',update);window.removeEventListener('offline',update);};},[]);
@@ -56,12 +60,13 @@ export default function App(){
  useEffect(()=>{if(!user)return;const expire=()=>clearSession();window.addEventListener('clinova-session-expired',expire);const check=setInterval(()=>{void me().catch(clearSession);},30000);let last=0;const activity=()=>{if(Date.now()-last>60000){last=Date.now();void touch().catch(clearSession);}};window.addEventListener('pointerdown',activity);window.addEventListener('keydown',activity);return()=>{clearInterval(check);window.removeEventListener('clinova-session-expired',expire);window.removeEventListener('pointerdown',activity);window.removeEventListener('keydown',activity);};},[user?.id]);
  useEffect(()=>{if(!user)return;const stop=accountant?()=>{}:startSync(user,loginPassword.current);loginPassword.current='';const update=()=>void refresh().catch(e=>setError(e.message));window.addEventListener('clinova-data-changed',update);return()=>{stop();window.removeEventListener('clinova-data-changed',update);};},[user?.id]);
  function go(next:View,tab:ItemKind|'encounter'='encounter',patientId?:string){
-  if(next==='nursing'&&!nursing||next==='physio'&&!physio||next==='users'&&!admin||next==='patients'&&!admin&&!accountant||next==='sync'&&accountant)return;
+  if(next==='nursing'&&!nursing||next==='physio'&&!physio||next==='users'&&!admin||next==='patients'&&!admin&&!accountant||next==='sync'&&accountant||next==='appointments'&&accountant)return;
   setView(next);setQuery('');
   if(next==='nursing'||next==='physio')setClinicalTab(tab);
   if(next==='nursing'||next==='physio')setSelected(patientId??patients.find(p=>p.area===(next==='nursing'?'Enfermería':'Fisioterapia'))?.id??'');
  }
- if(!user)return <AuthScreen onLogin={(u,password)=>{loginPassword.current=password;setUser(u);setView('dashboard');}}/>;
+ if(!user&&publicPortal)return <PatientPortal onStaff={()=>setPublicPortal(false)}/>;
+ if(!user)return <AuthScreen onPatient={()=>setPublicPortal(true)} onLogin={(u,password)=>{loginPassword.current=password;setUser(u);setView('dashboard');}}/>;
  const nav=(target:View,label:string,icon:ReactNode)=><button className={view===target?'nav-item active':'nav-item'} onClick={()=>go(target)}>{icon}{label}</button>;
  return <div className={`app-shell role-${role?.toLowerCase()??'sin-rol'}`}>
   <aside className="sidebar"><Brand/><div className="workspace-label">ESPACIO DE {accountant?'CONTABILIDAD':admin?'COORDINACIÓN':role==='Enfermero'?'ENFERMERÍA':'FISIOTERAPIA'}</div>
@@ -71,6 +76,7 @@ export default function App(){
     {physio&&nav('physio','Fisioterapia',<Activity size={20}/>)}
     {(admin||accountant)&&nav('patients','Pacientes',<Users size={20}/>)}
     {admin&&nav('users','Usuarios',<ShieldCheck size={20}/>)}
+    {!accountant&&nav('appointments','Citas',<CalendarDays size={20}/>)}
     {!accountant&&nav('sync','Sincronización',<Database size={20}/>)}
    </nav>
    <div className="sidebar-card"><span className="small-icon">{accountant?<Wallet size={21}/>:<Database size={21}/>}</span><strong>{accountant?'Movimientos y saldos':admin?'Coordinación de áreas':role==='Enfermero'?'Atención de enfermería':'Rehabilitación'}</strong><p>{accountant?'Los movimientos contables se guardan en este dispositivo.':'Los registros se conservan localmente y pueden sincronizarse.'}</p><span className="local-tag"><span/>{engine} activo</span><p className="offline-status">{offlineStatus}</p></div>
@@ -96,6 +102,7 @@ export default function App(){
       <section className="panel"><div className="panel-title"><div><h2>Pacientes de {admin?'la clínica':'tu área'}</h2><p>{admin?'Organiza las fichas generales de ambas áreas.':'Abre una ficha para continuar su atención.'}</p></div><SearchBox query={query} setQuery={setQuery}/></div><div className="table-wrap"><table><thead><tr><th>Paciente</th><th>Área</th><th>Motivo</th><th>Estado</th><th>Acción</th></tr></thead><tbody>{accessible.filter(p=>`${p.name} ${p.id}`.toLowerCase().includes(query.toLowerCase())).map(p=><tr key={p.id}><td><div className="patient-cell"><span className="patient-avatar">{p.name.charAt(0)}</span><div><strong>{p.name}</strong><small>{p.id} · {p.age} años</small></div></div></td><td>{p.area}</td><td>{p.reason}</td><td><span className={`status ${p.status==='En atención'?'green':''}`}>{p.status}</span></td><td>{admin?<button className="icon-button" aria-label={`Ver ${p.name} en directorio`} onClick={()=>go('patients')}><ArrowRight size={18}/></button>:<button className="icon-button" aria-label={`Abrir ${p.name}`} onClick={()=>{go(p.area==='Enfermería'?'nursing':'physio');setSelected(p.id);}}><ArrowRight size={18}/></button>}</td></tr>)}</tbody></table>{!accessible.length&&<p className="empty">Todavía no hay pacientes en esta área.</p>}</div></section>
      </>:
      view==='sync'?<SyncPanel user={user}/>:
+     view==='appointments'?<AppointmentsPanel role={user.role}/>:
      view==='patients'||view==='users'?<Management key={view} mode={view} onChange={refresh} currentUser={user}/>:
      <ClinicalModule key={`${view}-${clinicalTab}`} area={view==='nursing'?'Enfermería':'Fisioterapia'} user={user} patients={patients} records={records} initialPatient={selected} initialTab={clinicalTab} onChange={refresh}/>}
     <footer className="page-footer"><span>CLINOVA · Cuidar también es organizar.</span><span>Montepiedra / 3.º Bachillerato / Grupo 3</span></footer>
