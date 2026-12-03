@@ -38,7 +38,7 @@ def deco(c,doc):
     c.setFillColor(BLACK);c.rect(0,h-13,w,13,fill=1,stroke=0)
     c.setStrokeColor(RULE);c.line(42,40,w-42,40)
     c.setFillColor(MUTED);c.setFont('Arial',7.6)
-    c.drawString(42,27,'CLINOVA  ·  Clínica Sanpichito  ·  Grupo 3  ·  Revisión 03/12/2026')
+    c.drawString(42,27,'CLINOVA  ·  Unidad Educativa Montepiedra  ·  Grupo 3  ·  Revisión 03/12/2026')
     c.drawRightString(w-42,27,str(doc.page));c.restoreState()
 
 def build(filename,title,lead,parts):
@@ -61,7 +61,7 @@ week1=[
  ('p','La guía del profesor evalúa Gantt y roles (25), casos de uso impresos (25), base multiplataforma Web/Windows/Linux (30) y repositorio público (20). La captura compartida agrega para la revisión una presentación de integrantes y líder, nombre e identidad visual y bocetos de las pantallas iniciales.'),
  ('table',(['Entregable','Qué se enseña','Evidencia'],[
   ['Equipo y roles','Jeshua dirige integración y DevOps; Wilson desarrolla datos y autenticación; Adrian construye Enfermería; Matias construye Fisioterapia.','Esta hoja, Gantt y repositorio.'],
-  ['Identidad','CLINOVA es el nombre del sistema de la Clínica Sanpichito. El logo entregado por el equipo aparece en acceso y navegación.','Pantalla de login y bocetos.'],
+  ['Identidad','CLINOVA es el nombre y la identidad visual del sistema. El logo entregado por el equipo aparece en acceso y navegación.','Pantalla de login y bocetos.'],
   ['Casos de uso','Actores Administrador, Enfermero y Fisioterapeuta de la rúbrica original. El UML vigente tiene una segunda lámina con Contable, paciente y agenda como ampliaciones posteriores.','Casos de uso A3, dos láminas.'],
   ['Base técnica','React + TypeScript; Web con IndexedDB; escritorio con Tauri y SQLite. La sincronización clínica se añadió en semanas posteriores.','Código, README y ejecución local.']], [105,275,131])),
  ('h','Arquitectura y alcance inicial'),

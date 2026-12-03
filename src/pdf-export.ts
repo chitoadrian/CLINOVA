@@ -10,7 +10,7 @@ type Entry={kind:string;date:string;author:string;values:Record<string,string>};
 async function createPdf(title:string,patient:Patient,entries:Entry[],filename:string){
  const {jsPDF}=await import('jspdf');
  const doc=new jsPDF({unit:'mm',format:'a4'});const width=210,margin=18,right=192;let y=22,page=1;
- const header=()=>{doc.setFillColor(17,57,80);doc.rect(0,0,width,14,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('CLINOVA  /  CLÍNICA SANPICHITO',margin,9);doc.setTextColor(32,55,67);};
+ const header=()=>{doc.setFillColor(17,57,80);doc.rect(0,0,width,14,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('CLINOVA  /  GESTIÓN CLÍNICA',margin,9);doc.setTextColor(32,55,67);};
  const footer=()=>{doc.setDrawColor(201,221,227);doc.line(margin,279,right,279);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(92,111,123);doc.text('Documento académico generado desde registros locales · Revisar antes de compartir',margin,284);doc.text(String(page),right,284,{align:'right'});doc.setTextColor(32,55,67);};
  const next=(height=10)=>{if(y+height>271){footer();doc.addPage();page++;header();y=23;}};
  const line=(label:string,value:unknown)=>{const text=clean(value)||'—';doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(26,74,90);next(7);doc.text(clean(label),margin,y);y+=4.5;doc.setFont('helvetica','normal');doc.setTextColor(32,55,67);const lines=doc.splitTextToSize(text,right-margin);next(lines.length*4.4+4);doc.text(lines,margin,y);y+=lines.length*4.4+3;};

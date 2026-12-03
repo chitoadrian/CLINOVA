@@ -21,7 +21,7 @@ c.setFillColor(navy); c.rect(0,H-84,W,84,fill=1,stroke=0)
 c.setFillColor(colors.white); c.setFont('Arial-Bold',23)
 c.drawString(42,H-43,'CLINOVA  |  CASOS DE USO ACTUALES')
 c.setFont('Arial',10)
-c.drawString(43,H-65,'Unidad Educativa Montepiedra  ·  Clínica Sanpichito  ·  Revisión 26/11/2026')
+c.drawString(43,H-65,'Unidad Educativa Montepiedra  ·  CLINOVA  ·  Revisión 26/11/2026')
 
 def actor(x,y,label):
     c.setStrokeColor(navy); c.setLineWidth(1.5)

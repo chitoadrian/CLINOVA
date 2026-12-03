@@ -31,7 +31,7 @@ pitch = [
  ('h','Antes de entrar al aula'),
  ('p','Abrir la Web publicada y tener las cuatro cuentas del personal listas. Para mostrar una reserva, usar una cuenta de paciente de ensayo confirmada por correo; las citas necesitan red. Usar datos ficticios. Dejar Gantt y diagramas abiertos, probar proyector y descarga PDF.'),
  ('table',(['Minuto','Persona y pantalla','Qué decir y hacer'],[
-  ['0:00–1:30','Jeshua · portada, Gantt','“Somos el Grupo 3. Clinova organiza la clínica Sanpichito.” Presenta integrantes, roles, logo y el problema de trabajar con datos dispersos. Señala el alcance Web/Windows/Linux y las cinco semanas.'],
+  ['0:00–1:30','Jeshua · portada, Gantt','“Somos el Grupo 3. Clinova organiza la atención clínica.” Presenta integrantes, roles, logo y el problema de trabajar con datos dispersos. Señala el alcance Web/Windows/Linux y las cinco semanas.'],
   ['1:30–3:00','Jeshua · Coordinación','Muestra estados por área, equipo y Usuarios. Abre Citas para ver la agenda de ambas áreas si la cuenta cloud está conectada. Descarga el PDF de coordinación. No registra tratamientos.'],
   ['3:00–4:30','Wilson · Contabilidad','Cierra sesión y entra. Enseña cargos, cobros, gastos, saldo y pacientes con deuda. Genera un estado de cuenta PDF. Explica que diseñó la base y autenticación y que su interfaz actual solo lleva contabilidad local.'],
   ['4:30–6:15','Adrian · Enfermería','Entra. Revisa Citas de Enfermería. Selecciona un paciente ficticio, registra signos/triage y Kardex. En Hospitalización muestra cama libre, ingreso y alta; exporta informe.'],
@@ -162,7 +162,7 @@ def architecture():
     navy=colors.HexColor('#101820'); ink=colors.HexColor('#15384a'); teal=colors.HexColor('#087c8c'); pale=colors.HexColor('#eaf4f6'); line=colors.HexColor('#9ec4cb')
     c.setFillColor(navy);c.rect(0,h-83,w,83,stroke=0,fill=1)
     c.setFillColor(colors.white);c.setFont('Helvetica-Bold',24);c.drawString(56,h-49,'CLINOVA  |  Arquitectura real')
-    c.setFont('Helvetica',10);c.drawRightString(w-56,h-45,'Clínica Sanpichito · Grupo 3 · 03/12/2026')
+    c.setFont('Helvetica',10);c.drawRightString(w-56,h-45,'CLINOVA · Grupo 3 · 03/12/2026')
     def box(x,y,bw,bh,title,lines,accent=teal):
         c.setFillColor(colors.white);c.setStrokeColor(line);c.roundRect(x,y,bw,bh,12,stroke=1,fill=1)
         c.setFillColor(accent);c.roundRect(x,y+bh-37,bw,37,12,stroke=0,fill=1);c.rect(x,y+bh-37,bw,19,stroke=0,fill=1)

@@ -6,7 +6,7 @@ parts = [
     ('table', (['Dato', 'Información'], [
         ['Institución', 'Unidad Educativa Montepiedra'],
         ['Asignatura y curso', 'Diseño y Desarrollo Web · 3.º de Bachillerato · Grupo 3'],
-        ['Sistema', 'CLINOVA · Clínica Sanpichito'],
+        ['Sistema', 'CLINOVA · Gestión clínica y rehabilitación'],
         ['Equipo', 'Jeshua Sánchez Alcívar, Wilson Pinela, Adrian Chito Vargas y Matias Muñiz'],
         ['Web y código', 'orange-seal-508462.hostingersite.com · github.com/chitoadrian/CLINOVA'],
     ], [145, 366])),

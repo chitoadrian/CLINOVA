@@ -47,7 +47,7 @@ def page(c, section, title, subtitle, number, total):
     txt(c, 48, H - 121, subtitle, 9.6, False, GRAY)
     c.setStrokeColor(LINE)
     c.line(47, 48, W - 47, 48)
-    txt(c, 47, 30, 'Unidad Educativa Montepiedra  ·  Clínica Sanpichito  ·  3.º Bachillerato, Grupo 3', 8, False, GRAY)
+    txt(c, 47, 30, 'Unidad Educativa Montepiedra  ·  CLINOVA  ·  3.º Bachillerato, Grupo 3', 8, False, GRAY)
     c.setFont('Arial', 8)
     c.setFillColor(GRAY)
     c.drawRightString(W - 47, 30, f'{number} / {total}  ·  03/12/2026')

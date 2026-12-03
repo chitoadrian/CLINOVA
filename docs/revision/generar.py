@@ -58,7 +58,7 @@ def build(name,title,subtitle,blocks):
  SimpleDocTemplate(str(out),pagesize=A4,rightMargin=42,leftMargin=42,topMargin=35,bottomMargin=49,title=title,author='Equipo CLINOVA · Grupo 3').build(flow,onFirstPage=footer,onLaterPages=footer)
  return out
 
-common='Proyecto CLINOVA para la Clínica Sanpichito · Diseño y Desarrollo Web · 3.º Bachillerato, Grupo 3.'
+common='Proyecto CLINOVA · Diseño y Desarrollo Web · 3.º Bachillerato, Grupo 3.'
 week1=[
  ('h','Qué se pidió y qué construimos'),('t','La guía exige un Gantt con responsables, casos de uso impresos, base Web/Windows/Linux y repositorio público. Nuestra solución se llama CLINOVA y separa Enfermería, Fisioterapia, Coordinación y, por decisión posterior del equipo, Contabilidad. La ampliación contable no formaba parte de la rúbrica inicial y se identifica como cambio posterior.'),
  ('table',(['Entregable','Ubicación y explicación'],[

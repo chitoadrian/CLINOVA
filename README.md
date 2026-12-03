@@ -1,6 +1,6 @@
 # CLINOVA
 
-Sistema académico de gestión para la Clínica Sanpichito. Unidad Educativa Montepiedra, Diseño y Desarrollo Web, 3.º de Bachillerato, Grupo 3. La aplicación ofrece una Web publicada y una base Tauri para Windows y Linux.
+CLINOVA es un sistema académico de gestión clínica. Unidad Educativa Montepiedra, Diseño y Desarrollo Web, 3.º de Bachillerato, Grupo 3. La aplicación ofrece una Web publicada y una base Tauri para Windows y Linux.
 
 **Web:** https://orange-seal-508462.hostingersite.com/  
 **Repositorio:** https://github.com/chitoadrian/CLINOVA
