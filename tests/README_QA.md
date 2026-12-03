@@ -11,18 +11,6 @@ npm run build
 
 `qa.test.ts` usa el servicio real con `fake-indexeddb`: 500 fichas, escrituras concurrentes, fallo de cuota, transacciones, lotes y ACK repetidos. Los tiempos son de Node, no del navegador ni del servidor.
 
-`browser-qa.mjs` ejecuta Edge en modo headless, en un contexto nuevo. Las cuatro cuentas reciben hashes ficticios solo en ese contexto. Intercepta toda petición a Supabase con una API de ensayo. No lee contraseñas privadas ni modifica las cuentas del proyecto. Prueba 250 fichas con IndexedDB real y comprueba recepción en otro contexto independiente.
+El ensayo de navegador del 17/11 se conserva en `version_anterior/browser-qa.mjs` como evidencia histórica. Su interfaz y sus roles corresponden a una revisión previa: Wilson figuraba como Administrador. No debe ejecutarse como prueba de la versión actual, donde Wilson tiene el rol Contable.
 
-Para repetirlo se necesita Microsoft Edge y el paquete `playwright` disponible para Node. Puede instalarse en una carpeta de herramientas separada con `npm install playwright`; define `PLAYWRIGHT_MODULE` con su ruta absoluta si no está en el proyecto. Inicia:
-
-```sh
-npm run dev -- --port 1424
-```
-
-En otra terminal:
-
-```sh
-node tests/browser-qa.mjs
-```
-
-La URL se puede cambiar con `CLINOVA_QA_URL`, pero solo se admiten localhost o 127.0.0.1. Resultados y capturas se escriben en `../evidencias/`. El servidor simulado no sirve para medir rendimiento ni seguridad de PostgreSQL real. Para una revisión entre grupos, completar la ficha incluida en la entrega; no equivale a la batería automática.
+Las pruebas automáticas actuales verifican almacenamiento local, permisos, sincronización simulada y compilación. No prueban el servicio real de Supabase ni la publicación en Hostinger. La revisión entre grupos requiere usar la ficha incluida en la entrega y registrar sus resultados reales.
