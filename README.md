@@ -5,7 +5,7 @@ CLINOVA es un sistema académico de gestión clínica. Unidad Educativa Montepie
 **Web:** https://orange-seal-508462.hostingersite.com/  
 **Repositorio:** https://github.com/chitoadrian/CLINOVA
 
-**Estado del despliegue (02/12/2026):** la Web con portal de pacientes y agenda se publicó en Hostinger. El acceso de paciente aparece en la portada. Si el navegador conserva recursos anteriores, recargar la página.
+**Estado del despliegue (03/12/2026):** la Web abre directamente el portal público. Allí el visitante ve los servicios, crea una cuenta de paciente y accede a sus citas. El personal entra con «Acceso del personal» en el encabezado. Si el navegador conserva recursos anteriores, recargar la página.
 
 ## Equipo y perfiles del sistema
 

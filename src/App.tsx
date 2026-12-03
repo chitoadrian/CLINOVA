@@ -40,7 +40,7 @@ export default function App(){
  const [loading,setLoading]=useState(true);
  const [error,setError]=useState('');
  const [online,setOnline]=useState(navigator.onLine);
- const [publicPortal,setPublicPortal]=useState(false);
+ const [publicPortal,setPublicPortal]=useState(() => !('__TAURI_INTERNALS__' in window));
  const loginPassword=useRef('');
  const activeUser=useRef<string|null>(null);
  activeUser.current=user?.id??null;
