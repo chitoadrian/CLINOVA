@@ -12,7 +12,7 @@ week5 = [
  ('p','La guía asigna 30 puntos a una exposición comercial de diez minutos, 25 al repositorio y README, 25 a los manuales Web/PDF finales y 20 a una demostración del sistema. La semana está planificada para el 7 al 10 de diciembre. Este documento prepara la entrega; la defensa y la demostración ante el profesor todavía no han ocurrido.'),
  ('table',(['Criterio','Preparado al 02/12','Evidencia y límite'],[
   ['Pitch de 10 minutos','Guion por integrante, orden de pantallas y propuesta de valor.','PDF PITCH_FINAL_CLINOVA; falta presentarlo.'],
-  ['Repositorio y README','Código público, roles, arquitectura, instalación, pruebas y límites documentados.','GitHub: chitoadrian/CLINOVA; el sitio Hostinger requiere verificar el despliegue nuevo.'],
+  ['Repositorio y README','Código público, roles, arquitectura, instalación, pruebas y límites documentados.','GitHub: chitoadrian/CLINOVA; Hostinger sirve la Web y este PDF nuevos.'],
   ['Manuales finales','Manual de usuario y técnico en PDF, con versión Web y tabla de permisos.','Se entregan junto con los diagramas A3.'],
   ['Demo del sistema','Ruta de demostración preparada para cuatro cuentas, PDF y modo offline.','Las pruebas locales pasan; no hay acta de demostración final ni prueba cruzada firmada.']], [116,195,200])),
  ('h','Qué problema resuelve'),
@@ -21,7 +21,7 @@ week5 = [
  ('b','Gantt de cinco semanas, casos de uso, DER local/cloud, DFD del motor y secuencias, todos con texto legible para impresión.'),
  ('b','Bocetos iniciales y logo CLINOVA; la interfaz actual evolucionó y no debe confundirse con los bocetos.'),
  ('b','Manual de cada perfil, manual técnico, arquitectura y guion de defensa. Repositorio y ZIP de Web compilada.'),
- ('b','Instaladores Windows/Linux de la compilación anterior se conservan identificados por versión. Deben recompilarse y ejecutarse para afirmar que contienen la última revisión.'),
+ ('b','GitHub Actions compiló Windows y Linux desde c328db6, que contiene esta documentación. Los archivos aún llevan la versión 0.4.0; no se ha verificado su instalación manual en ambos sistemas.'),
  ('h','Criterio de aceptación de la demo'),
  ('p','Cada estudiante entra con su propia cuenta, abre solo su espacio, crea o consulta un dato ficticio, lo recupera después de cambiar de pantalla y genera su PDF. Un ensayo offline clínico se confirma en el mismo navegador; la sincronización entre equipos solo se declara exitosa si el segundo equipo recibe realmente el dato desde Supabase.'),
  ('small','CLINOVA es un proyecto académico. No se debe usar para decisiones médicas ni emitir con él documentos tributarios. El día indicado por una captura anterior es inconsistente con el calendario de 2026; confirmar con el profesor la cita exacta.')
@@ -114,7 +114,7 @@ tech_manual = [
  ('h','5. Reproducción del proyecto'),
  ('p','Clona https://github.com/chitoadrian/CLINOVA, ejecuta npm ci, npm test, python tests/test_sqlite.py y npm run build. Para desarrollo Web usa npm run dev; para escritorio, npm run desktop:build con Rust, Tauri y dependencias nativas del sistema. En Windows, C++ Build Tools y Windows SDK sirven para compilar; el programa no está escrito en C++.'),
  ('h','6. Pruebas y evidencia'),
- ('p','Las pruebas automatizadas actuales comprueban permisos, CRUD, migraciones, cola, conflictos simulados y un lote local de 500 fichas con fake-indexeddb. No miden PostgreSQL real ni equivalen a prueba cruzada de otro grupo. Una prueba entre dos equipos requiere capturas de ambos, hora, usuario y confirmación de recepción. Los instaladores deben identificarse por versión y commit; los de la compilación 0.4.0 no contienen cambios posteriores.'),
+ ('p','Las pruebas automatizadas actuales comprueban permisos, CRUD, migraciones, cola, conflictos simulados y un lote local de 500 fichas con fake-indexeddb. No miden PostgreSQL real ni equivalen a prueba cruzada de otro grupo. Una prueba entre dos equipos requiere capturas de ambos, hora, usuario y confirmación de recepción. GitHub Actions compiló los instaladores de esta entrega desde c328db6; su etiqueta interna sigue siendo 0.4.0 y aún falta comprobar su instalación manual.'),
  ('h','7. Archivos principales'),
  ('table',(['Ruta','Función'],[
   ['src/App.tsx','Navegación y permisos visibles por rol.'],

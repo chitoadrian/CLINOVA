@@ -5,7 +5,7 @@ Sistema académico de gestión para la Clínica Sanpichito. Unidad Educativa Mon
 **Web:** https://orange-seal-508462.hostingersite.com/  
 **Repositorio:** https://github.com/chitoadrian/CLINOVA
 
-**Estado del despliegue (02/12/2026):** el hosting aún servía una compilación anterior. La versión final preparada está en este repositorio y en el ZIP Web actualizado. Antes de exponer el enlace público, comprueba que incluya `manuales/pdf/SEMANA_5_FINAL.pdf`.
+**Estado del despliegue (02/12/2026):** la Web final está publicada en Hostinger. Se comprobó que la portada carga `assets/index-P0McdSCc.js` y que `manuales/pdf/SEMANA_5_FINAL.pdf` responde HTTP 200. Si un navegador conserva la versión anterior, recarga la página para actualizar sus recursos offline.
 
 ## Equipo y perfiles del sistema
 
@@ -75,4 +75,4 @@ La [guía de Semana 5](docs/revision/SEMANA_5_FINAL.pdf) separa lo preparado de 
 
 Para imprimir según la guía: [casos de uso](docs/revision/CASOS_DE_USO_ACTUALIZADOS.pdf), [DER](docs/revision/DER_ACTUALIZADO_LOCAL_Y_SUPABASE.pdf), [DFD](docs/revision/DFD_MOTOR_SINCRONIZACION.pdf) y [secuencias](docs/revision/SECUENCIAS_CLINOVA.pdf). Llevar el [Gantt actualizado](docs/revision/GANTT_ACTUALIZADO_02_DIC.pdf) y los bocetos de `docs/04_Bocetos_Pantallas.pdf` como apoyo.
 
-La licencia del código es [MIT](LICENSE). Los instaladores 0.4.0 ya generados corresponden a una compilación anterior; los cambios posteriores de documentación e interfaz requieren una compilación nueva antes de presentarlos como binarios finales. La demostración ante el profesor y la prueba cruzada entre grupos deben registrarse cuando sucedan.
+La licencia del código es [MIT](LICENSE). GitHub Actions compiló Windows y Linux desde `c328db6` y publicó los artefactos de la [ejecución de escritorio](https://github.com/chitoadrian/CLINOVA/actions/runs/47021278826). La etiqueta interna de esos binarios sigue siendo 0.4.0; sus ZIP se incluyen en la entrega final. La compilación pasó, pero aún falta comprobar manualmente la instalación y ejecución en ambos sistemas. La demostración ante el profesor y la prueba cruzada entre grupos deben registrarse cuando sucedan.

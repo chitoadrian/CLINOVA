@@ -128,7 +128,7 @@ week4=[
  ('b','En Contabilidad, registrar cargo y cobro de un paciente, filtrar saldos y exportar estado de cuenta. Explicar que permanece local.'),
  ('b','En Administración, mostrar equipo, cuentas activas, actividad por área, directorio y PDF de coordinación.'),
  ('b','Abrir un caso sin red y observar Pendiente; reconectar y explicar la diferencia entre confirmación real y simulación local.'),
- ('small','Los binarios no se actualizan por cambiar el código: cada instalador corresponde al commit de su compilación. La Web pública de Hostinger seguía mostrando una compilación anterior durante esta revisión; no afirmar que aloja estos cambios hasta verificar un despliegue nuevo.')
+ ('small','Los binarios corresponden al commit de su compilación. Después de esta revisión se publicó la Web final en Hostinger y se verificó el PDF de Semana 5; GitHub Actions también compiló Windows y Linux desde c328db6. La instalación nativa y la prueba cruzada aún requieren evidencia práctica.')
 ]
 
 roles=[
@@ -185,7 +185,7 @@ tech_manual=[
  ('p','Las pruebas automatizadas locales cubren 13 casos, incluida carga de 500 fichas con fake-indexeddb, permisos, CRUD, conflictos y rollback. No prueban el rendimiento de Supabase real ni sustituyen una revisión cruzada firmada por otro grupo.'),
  ('h','Archivos para explicar el código'),('table',(['Archivo','Responsabilidad'],[
   ['src/core/model.ts','Roles, tipos y validaciones.'],['src/core/web.ts y src/core/week3.ts','Operaciones IndexedDB y cola clínica.'],['src-tauri/src/clinic.rs','Operaciones SQLite y permisos de escritorio.'],['src/sync-engine.ts','Estados, reintentos y comunicación cloud.'],['supabase/schema.sql','Tablas, políticas RLS y funciones del proyecto CLINOVA.']], [220,291])),
- ('small','La Web pública en Hostinger debe verificarse después de cada despliegue; durante esta revisión seguía sirviendo una compilación anterior. El repositorio contiene la versión actual.')
+ ('small','La Web pública en Hostinger se verificó tras el despliegue final: portada y PDF de Semana 5 responden. El repositorio contiene la misma interfaz; cada instalación conserva datos locales propios.')
 ]
 
 if __name__=='__main__':
