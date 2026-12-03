@@ -5,7 +5,7 @@ Sistema académico de gestión para la Clínica Sanpichito. Unidad Educativa Mon
 **Web:** https://orange-seal-508462.hostingersite.com/  
 **Repositorio:** https://github.com/chitoadrian/CLINOVA
 
-**Estado del despliegue (02/12/2026):** el hosting aún servía una compilación anterior. Para revisar estas mejoras, usa el código del repositorio o el ZIP Web actualizado; comprueba el hash de los recursos publicados antes de presentar el enlace como versión nueva.
+**Estado del despliegue (02/12/2026):** el hosting aún servía una compilación anterior. La versión final preparada está en este repositorio y en el ZIP Web actualizado. Antes de exponer el enlace público, comprueba que incluya `manuales/pdf/SEMANA_5_FINAL.pdf`.
 
 ## Equipo y perfiles del sistema
 
@@ -67,4 +67,12 @@ python tests/test_sqlite.py
 npm run build
 ```
 
-Las pruebas locales cubren migraciones, roles, CRUD, cola y conflictos simulados. No sustituyen una demostración con dos equipos conectados al Supabase real. La documentación revisada de Semanas 1–4, manuales de usuario y técnico, diagramas y guion de las cuatro cuentas se encuentran en `docs/revision`. Las entregas anteriores se conservan como archivo histórico; para exponer se usa la revisión actual.
+Las pruebas locales cubren migraciones, roles, CRUD, cola y conflictos simulados. No sustituyen una demostración con dos equipos conectados al Supabase real. La documentación de las cinco semanas, los manuales finales, los diagramas y el guion de las cuatro cuentas están en `docs/revision`. Las entregas anteriores se conservan como archivo histórico; para exponer se usa la revisión actual.
+
+## Semana 5: defensa y entrega
+
+La [guía de Semana 5](docs/revision/SEMANA_5_FINAL.pdf) separa lo preparado de la exposición todavía futura. El [pitch de diez minutos](docs/revision/PITCH_FINAL_CLINOVA.pdf) asigna una parte y una pantalla a cada integrante. Los [manuales Web](public/manuales/index.html) y los PDF finales ([usuario](docs/revision/MANUAL_USUARIO_FINAL.pdf), [técnico](docs/revision/MANUAL_TECNICO_FINAL.pdf)) describen las opciones reales de cada cuenta. El [diagrama de arquitectura](docs/revision/ARQUITECTURA_CLINOVA.pdf) muestra las tres capas de datos y el límite de Contabilidad.
+
+Para imprimir según la guía: [casos de uso](docs/revision/CASOS_DE_USO_ACTUALIZADOS.pdf), [DER](docs/revision/DER_ACTUALIZADO_LOCAL_Y_SUPABASE.pdf), [DFD](docs/revision/DFD_MOTOR_SINCRONIZACION.pdf) y [secuencias](docs/revision/SECUENCIAS_CLINOVA.pdf). Llevar el [Gantt actualizado](docs/revision/GANTT_ACTUALIZADO_02_DIC.pdf) y los bocetos de `docs/04_Bocetos_Pantallas.pdf` como apoyo.
+
+La licencia del código es [MIT](LICENSE). Los instaladores 0.4.0 ya generados corresponden a una compilación anterior; los cambios posteriores de documentación e interfaz requieren una compilación nueva antes de presentarlos como binarios finales. La demostración ante el profesor y la prueba cruzada entre grupos deben registrarse cuando sucedan.
