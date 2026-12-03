@@ -1,4 +1,4 @@
-"""Diagramas vectoriales de CLINOVA, versión imprimible del 02/12/2026."""
+"""Diagramas vectoriales de CLINOVA, versión imprimible del 03/12/2026."""
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A3, landscape
@@ -50,7 +50,7 @@ def page(c, section, title, subtitle, number, total):
     txt(c, 47, 30, 'Unidad Educativa Montepiedra  ·  Clínica Sanpichito  ·  3.º Bachillerato, Grupo 3', 8, False, GRAY)
     c.setFont('Arial', 8)
     c.setFillColor(GRAY)
-    c.drawRightString(W - 47, 30, f'{number} / {total}  ·  02/12/2026')
+    c.drawRightString(W - 47, 30, f'{number} / {total}  ·  03/12/2026')
 
 
 def card(c, x, y, w, h, title, rows, tag=None):
@@ -96,7 +96,7 @@ def pill(c, x, y, w, h, values):
 
 def case_uses():
     c = canvas.Canvas(str(OUT/'CASOS_DE_USO_ACTUALIZADOS.pdf'), pagesize=(W,H))
-    page(c, 'SEMANA 1 · UML', 'Casos de uso y permisos por rol', 'Asociación actor → función. Las cuatro cuentas tienen menús y permisos propios.', 1, 1)
+    page(c, 'SEMANA 1 · UML', 'Casos de uso y permisos por rol', 'Asociación actor → función. Las cuatro cuentas del personal tienen permisos propios.', 1, 2)
     roles = [
         ('Jeshua', 'Administrador', 615, [['Acceder al', 'sistema'], ['Gestionar usuarios', 'y roles'], ['Consultar pacientes', 'de ambas áreas'], ['Revisar estado', 'de sincronización']]),
         ('Wilson', 'Contable', 465, [['Acceder al', 'sistema'], ['Consultar saldos', 'de ambas áreas'], ['Registrar cargos,', 'cobros y gastos'], ['Exportar estado', 'de cuenta PDF']]),
@@ -127,6 +127,34 @@ def case_uses():
     txt(c,47,86,'Lectura:',9,True)
     txt(c,100,86,'Cada línea une una cuenta con una función disponible en su perfil. La contabilidad se añadió después de la rúbrica inicial.',8.8)
     txt(c,47,68,'Los datos contables permanecen locales; la sincronización de Supabase cubre los registros clínicos.',8.8,False,GRAY)
+    c.showPage()
+    page(c, 'AMPLIACIÓN · PORTAL Y CITAS', 'Casos de uso del paciente y la agenda',
+         'El visitante conoce los servicios; el paciente reserva. Cada profesional consulta únicamente su agenda autorizada.', 2, 2)
+    portal_roles = [
+        ('Paciente', 'Cuenta Supabase', 590, [['Ver servicios', 'de la clínica'], ['Crear cuenta', 'e iniciar sesión'], ['Solicitar cita', 'por área y fecha'], ['Consultar y cancelar', 'sus propias citas']]),
+        ('Jeshua', 'Administrador', 440, [['Consultar agenda', 'de ambas áreas'], ['Confirmar o cancelar', 'solicitudes'], ['Marcar cita', 'como atendida'], ['Supervisar estado', 'de las reservas']]),
+        ('Adrian', 'Enfermero', 290, [['Ver solo citas', 'de Enfermería'], ['Confirmar o cancelar', 'solicitudes'], ['Marcar cita', 'como atendida'], ['Registrar atención', 'en su módulo']]),
+        ('Matias', 'Fisioterapeuta', 140, [['Ver solo citas', 'de Fisioterapia'], ['Confirmar o cancelar', 'solicitudes'], ['Marcar cita', 'como atendida'], ['Evaluar y planificar', 'en su módulo']]),
+    ]
+    c.setStrokeColor(LINE)
+    c.roundRect(224, 92, W-271, 606, 13, fill=0, stroke=1)
+    txt(c, 246, 680, 'LÍMITE DEL PORTAL Y LA AGENDA CLINOVA', 10, True, TEAL)
+    for name, role, y, cases in portal_roles:
+        if y != 590:
+            c.setStrokeColor(LINE); c.line(46, y+73, W-46, y+73)
+        c.setStrokeColor(INK); c.setLineWidth(2)
+        c.circle(133, y+27, 9, fill=0, stroke=1)
+        c.line(133,y+18,133,y-15);c.line(112,y+4,154,y+4)
+        c.line(133,y-15,116,y-34);c.line(133,y-15,150,y-34)
+        center(c,133,y-53,name,10,True)
+        center(c,133,y-68,role,8.6,False,GRAY)
+        c.setStrokeColor(TEAL);c.setLineWidth(1.2)
+        c.line(170,y+1,224,y+1)
+        c.line(224,y+1,224,y-36)
+        c.line(224,y-36,xcols[-1]+104,y-36)
+        for x, label in zip(xcols,cases):
+            c.line(x+104,y-36,x+104,y-32)
+            pill(c,x,y-32,208,66,label)
     c.save()
 
 

@@ -21,7 +21,7 @@ week5 = [
  ('b','Gantt de cinco semanas, casos de uso, DER local/cloud, DFD del motor y secuencias, todos con texto legible para impresión.'),
  ('b','Bocetos iniciales y logo CLINOVA; la interfaz actual evolucionó y no debe confundirse con los bocetos.'),
  ('b','Manual de cada perfil, manual técnico, arquitectura y guion de defensa. Repositorio y ZIP de Web compilada.'),
- ('b','Los instaladores anteriores se compilaron desde c328db6 y todavía llevan versión 0.4.0. El portal de pacientes y agenda son cambios posteriores: no atribuirlos a esos instaladores hasta recompilarlos y probarlos.'),
+ ('b','GitHub Actions compiló Windows y Linux con el portal y la agenda el 03/12/2026. La etiqueta del instalador sigue siendo 0.4.0. La compilación pasó; todavía falta instalar y ejecutar cada paquete manualmente.'),
  ('h','Criterio de aceptación de la demo'),
  ('p','Cada estudiante entra con su propia cuenta, abre solo su espacio, crea o consulta un dato ficticio, lo recupera después de cambiar de pantalla y genera su PDF. Un ensayo offline clínico se confirma en el mismo navegador; la sincronización entre equipos solo se declara exitosa si el segundo equipo recibe realmente el dato desde Supabase.'),
  ('small','CLINOVA es un proyecto académico. No se debe usar para decisiones médicas ni emitir con él documentos tributarios. El día indicado por una captura anterior es inconsistente con el calendario de 2026; confirmar con el profesor la cita exacta.')
@@ -52,7 +52,7 @@ pitch = [
  ('b','Adrian a Matias: “Una atención de Enfermería tiene sus propios registros. Matias mostrará la evaluación y rehabilitación, con otro flujo de trabajo.”'),
  ('b','Matias a Jeshua: “La rutina se puede exportar. Para cerrar, Jeshua explicará dónde se guardan los datos y qué se sincroniza.”'),
  ('h','Documentos a tener abiertos'),
- ('p','Gantt actualizado para las fechas y responsables; casos de uso para mostrar los cuatro perfiles actuales; DER para las relaciones locales y el esquema de intercambio; DFD para la cola; secuencias para el guardado; arquitectura para explicar Web, escritorio y Supabase. El pitch no sustituye una demostración con datos reales de ensayo.'),
+ ('p','Gantt actualizado para fechas y responsables; casos de uso en dos láminas para los cuatro perfiles y el portal del paciente; DER clínico y DER de citas; DFD para la cola; secuencias para el guardado; arquitectura Web, escritorio y Supabase. El pitch no sustituye una demostración con datos reales de ensayo.'),
  ('h','Plan de contingencia'),
  ('p','Si falla la red, demostrar guardado local y estado Pendiente. Si el navegador público está desactualizado, abrir npm run preview desde el ZIP Web o el proyecto compilado. Si un usuario no entra, usar otra cuenta solo para su propio rol y no compartir contraseñas en un PDF público. Registrar el fallo y no inventar resultados.')
 ]
@@ -122,7 +122,7 @@ tech_manual = [
  ('h','6. Reproducción del proyecto'),
  ('p','Clona https://github.com/chitoadrian/CLINOVA, ejecuta npm ci, npm test, python tests/test_sqlite.py y npm run build. Para desarrollo Web usa npm run dev; para escritorio, npm run desktop:build con Rust, Tauri y dependencias nativas del sistema. En Windows, C++ Build Tools y Windows SDK sirven para compilar; el programa no está escrito en C++.'),
  ('h','7. Pruebas y evidencia'),
- ('p','Las pruebas automatizadas comprueban permisos locales, CRUD, migraciones, cola, conflictos simulados y 500 fichas con fake-indexeddb. No equivalen a una prueba de carga cloud ni a una reserva real confirmada con dos cuentas. La migración de citas y la Edge Function están desplegadas, pero la prueba completa paciente-profesional requiere cuentas de ensayo con correo confirmado. Los instaladores anteriores se compilaron desde c328db6; no contienen estos cambios posteriores.'),
+ ('p','Las pruebas automatizadas comprueban permisos locales, CRUD, migraciones, cola, conflictos simulados y 500 fichas con fake-indexeddb. No equivalen a una prueba de carga cloud ni a una reserva real confirmada con dos cuentas. La migración de citas y la Edge Function están desplegadas, pero la prueba completa paciente-profesional requiere cuentas de ensayo con correo confirmado. GitHub Actions compiló los paquetes de escritorio de esta versión; falta ejecutarlos manualmente.'),
  ('h','8. Archivos principales'),
  ('table',(['Ruta','Función'],[
   ['src/App.tsx','Navegación y permisos visibles por rol.'],

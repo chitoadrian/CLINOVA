@@ -16,7 +16,7 @@ parts = [
         ['1 · Inicio', 'Identidad CLINOVA, integrantes y roles, Gantt, casos de uso, bocetos y base React/Tauri.'],
         ['2 · Datos', 'DER, IndexedDB/SQLite, migraciones, CRUD y autenticación local con permisos.'],
         ['3 · Clínica', 'DFD, Enfermería, Fisioterapia, cola de sincronización y Supabase.'],
-        ['4 · Calidad', 'Pruebas locales, secuencias, manuales y compilaciones de escritorio de una versión anterior.'],
+        ['4 · Calidad', 'Pruebas locales, secuencias, manuales y compilaciones de escritorio actualizadas.'],
         ['5 · Defensa', 'Pitch, manuales finales, arquitectura y demostración preparada; la exposición ante el profesor aún no se ha realizado.'],
     ], [111, 400])),
     ('h', 'Qué hace cada cuenta'),
@@ -35,7 +35,7 @@ parts = [
     ('h', 'Comprobaciones y límites que deben decirse con honestidad'),
     ('b', 'Las 13 pruebas locales y la compilación Web pasaron el 03/12/2026. La portada con acceso de paciente y el DER del portal respondieron en Hostinger.'),
     ('b', 'La migración de citas y la API están desplegadas en el proyecto Supabase CLINOVA. Aún se requiere una reserva real con correo confirmado y cuenta profesional cloud para demostrar el recorrido completo.'),
-    ('b', 'El dinero de Contabilidad no se sincroniza; los instaladores anteriores no incluyen automáticamente el portal nuevo. La defensa ante el profesor y las pruebas en los dos sistemas de escritorio siguen sin acta de ejecución.'),
+    ('b', 'El dinero de Contabilidad no se sincroniza. Windows y Linux se compilaron con el portal, pero todavía no se instalaron ni ejecutaron manualmente. La defensa ante el profesor sigue sin acta de ejecución.'),
     ('small', 'Usa pacientes ficticios en la demostración. Las contraseñas del equipo no se incluyen en este ZIP público.'),
 ]
 
